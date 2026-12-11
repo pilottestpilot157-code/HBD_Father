@@ -6,8 +6,21 @@
   <meta name="theme-color" content="#f6f1e7">
   <title>สุขสันต์วันเกิดคุณพ่อ</title>
   <link rel="stylesheet" href="style.css">
+  <script src="birthday-chat.js" defer></script>
 </head>
 <body class="birthday-page">
+  <div class="birthday-sparkles" aria-hidden="true">
+    <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+  </div>
+  <div class="running-kids" aria-hidden="true">
+    <span class="running-kid running-kid--boy"><span class="runner-hair"></span><span class="runner-head"></span><span class="runner-body"></span><span class="runner-arm runner-arm--left"></span><span class="runner-arm runner-arm--right"></span><span class="runner-leg runner-leg--left"></span><span class="runner-leg runner-leg--right"></span></span>
+    <span class="running-kid running-kid--boy"><span class="runner-hair"></span><span class="runner-head"></span><span class="runner-body"></span><span class="runner-arm runner-arm--left"></span><span class="runner-arm runner-arm--right"></span><span class="runner-leg runner-leg--left"></span><span class="runner-leg runner-leg--right"></span></span>
+    <span class="running-kid running-kid--boy"><span class="runner-hair"></span><span class="runner-head"></span><span class="runner-body"></span><span class="runner-arm runner-arm--left"></span><span class="runner-arm runner-arm--right"></span><span class="runner-leg runner-leg--left"></span><span class="runner-leg runner-leg--right"></span></span>
+    <span class="running-kid running-kid--boy"><span class="runner-hair"></span><span class="runner-head"></span><span class="runner-body"></span><span class="runner-arm runner-arm--left"></span><span class="runner-arm runner-arm--right"></span><span class="runner-leg runner-leg--left"></span><span class="runner-leg runner-leg--right"></span></span>
+    <span class="running-kid running-kid--girl"><span class="runner-hair"></span><span class="runner-head"></span><span class="runner-body"></span><span class="runner-arm runner-arm--left"></span><span class="runner-arm runner-arm--right"></span><span class="runner-leg runner-leg--left"></span><span class="runner-leg runner-leg--right"></span></span>
+    <span class="running-kid running-kid--girl"><span class="runner-hair"></span><span class="runner-head"></span><span class="runner-body"></span><span class="runner-arm runner-arm--left"></span><span class="runner-arm runner-arm--right"></span><span class="runner-leg runner-leg--left"></span><span class="runner-leg runner-leg--right"></span></span>
+    <span class="running-hedgehog"><span class="hedgehog-quills"></span><span class="hedgehog-belly"></span><span class="hedgehog-face"></span><span class="hedgehog-foot hedgehog-foot--left"></span><span class="hedgehog-foot hedgehog-foot--right"></span></span>
+  </div>
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-mark">✦</span> วันพิเศษของเรา</a>
     <nav aria-label="เมนูหลัก">
@@ -26,6 +39,32 @@
     <a class="button button-primary" href="album.html">ไปดูอัลบั้มความทรงจำ <span aria-hidden="true">↗</span></a>
     <a class="text-link" href="index.html">← กลับหน้าแรก</a>
   </main>
+  <section class="family-chat" aria-labelledby="family-chat-heading">
+    <div class="family-chat-heading">
+      <div>
+        <p class="eyebrow">A LITTLE BIRTHDAY CHAT</p>
+        <h2 id="family-chat-heading">คุยกับก๋งและย่านอม</h2>
+      </div>
+      <span class="chat-status">แชตจำลอง</span>
+    </div>
+    <p class="chat-intro">กลุ่มวันเกิดของครอบครัว · ลูกชายคนที่ ๒ จากพี่น้องทั้ง ๖ คน</p>
+    <div id="family-chat-log" class="chat-window" role="log" aria-live="polite" aria-relevant="additions" aria-label="บทสนทนากับก๋งและย่านอม">
+      <article class="chat-message chat-message--grandpa">
+        <span class="chat-author">ก๋ง</span>
+        <p class="chat-bubble">สุขสันต์วันเกิดนะปีนี้ ๕๘ แล้ว ขอให้สุขภาพแข็งแรงและมีความสุขมาก ๆ</p>
+      </article>
+      <article class="chat-message chat-message--grandma">
+        <span class="chat-author">แม่ถนอม</span>
+        <p class="chat-bubble">สุขสันต์วันเกิดนเรศนะ ขอให้ทุกวันมีรอยยิ้ม มีคนในครอบครัวคอยเป็นกำลังใจให้อยู่เสมอ ♡</p>
+      </article>
+    </div>
+    <form id="family-chat-form" class="chat-composer">
+      <label class="visually-hidden" for="family-chat-input">พิมพ์ข้อความถึงก๋งและแม่ถนอม</label>
+      <input id="family-chat-input" type="text" maxlength="300" placeholder="พิมพ์คุยกับก๋งและย่าถนอม…" autocomplete="off" required>
+      <button class="button button-primary chat-send" type="submit">ส่ง <span aria-hidden="true">➤</span></button>
+    </form>
+    <p class="chat-note">ข้อความตอบกลับเป็นบทสนทนาจำลอง ยังไม่ได้เชื่อมต่อ AI จริง</p>
+  </section>
   <div class="confetti confetti-one" aria-hidden="true"></div>
   <div class="confetti confetti-two" aria-hidden="true"></div>
   <p class="site-credit">Presented by Kitkawin Ninlaphan</p>
