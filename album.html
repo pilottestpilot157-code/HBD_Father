@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="อัลบั้มภาพและวิดีโอความทรงจำของครอบครัว">
+  <title>อัลบั้มความทรงจำ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="album.js" defer></script>
+</head>
+<body class="album-page">
+  <div id="floating-hearts" class="floating-hearts" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span> วันพิเศษของเรา</a>
+    <nav aria-label="เมนูหลัก">
+      <a href="index.html">หน้าต้อนรับ</a>
+      <a href="birthday.html">คำอวยพร</a>
+    </nav>
+  </header>
+  <main class="album-content">
+    <p class="eyebrow">LITTLE MOMENTS, BIG LOVE</p>
+    <h1>อัลบั้ม<span>ความทรงจำ</span></h1>
+    <p class="album-intro">เก็บภาพและช่วงเวลาดี ๆ ของครอบครัวไว้ด้วยกัน</p>
+
+    <label class="upload-box" id="drop-zone" for="media-input">
+      <span class="upload-icon" aria-hidden="true">＋</span>
+      <span class="upload-title">เพิ่มรูปภาพหรือวิดีโอ</span>
+      <span class="upload-hint">กดเพื่อเลือกไฟล์ หรือลากไฟล์มาวางที่นี่</span>
+      <span class="upload-formats">รองรับ JPG, PNG, GIF, WEBP, MP4, WEBM และ MOV</span>
+    </label>
+    <input id="media-input" class="visually-hidden" type="file" accept="image/*,video/*" multiple>
+    <p id="upload-status" class="upload-status" role="status" aria-live="polite"></p>
+
+    <section class="gallery-section" aria-labelledby="gallery-heading">
+      <div class="gallery-heading">
+        <h2 id="gallery-heading">ช่วงเวลาดี ๆ</h2>
+        <span id="media-count" class="media-count"></span>
+      </div>
+      <div id="gallery" class="gallery">
+        <p id="empty-state" class="empty-state">อัลบั้มยังว่างอยู่ เพิ่มรูปหรือวิดีโอแรกได้เลย ♡</p>
+      </div>
+    </section>
+    <p class="storage-note">ไฟล์จะถูกเก็บไว้ในเบราว์เซอร์นี้ และไม่ถูกอัปโหลดไปที่อื่น</p>
+    <a class="text-link album-back-link" href="birthday.html">← กลับไปหน้าคำอวยพร</a>
+  </main>
+</body>
+</html>
