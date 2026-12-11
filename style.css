@@ -26,8 +26,10 @@ button, input { font: inherit; }
   position: relative;
   display: grid;
   min-height: 100vh;
+  min-height: 100svh;
   place-items: center;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: 38px 20px;
   background:
     radial-gradient(ellipse at 50% 45%, rgba(88,112,96,.28), transparent 58%),
