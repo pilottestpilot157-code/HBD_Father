@@ -226,6 +226,21 @@ h1, h2, p { overflow-wrap: anywhere; }
 .delete-button:disabled { cursor: wait; opacity: .6; }
 .storage-note { margin: 30px 0 0; color: #929084; font-size: .76rem; text-align: center; }
 .album-back-link { margin-top: 23px; }
+.site-credit {
+  position: fixed;
+  z-index: 20;
+  right: 12px;
+  bottom: 10px;
+  margin: 0;
+  padding: 5px 8px;
+  border: 1px solid rgba(238, 234, 220, .12);
+  border-radius: 999px;
+  background: rgba(38, 53, 45, .78);
+  color: #bbbcae;
+  font-size: .68rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
 
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
