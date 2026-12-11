@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f1e7">
   <meta name="description" content="นับถอยหลังสู่วันเกิดคุณพ่อ 58 ปี">
-  <title>นับถอยหลังวันเกิดคุณพ่อ</title>
+  <title>นับถอยหลังวันเกิดพ่อเรศ</title>
   <link rel="stylesheet" href="style.css">
   <script src="countdown.js" defer></script>
   <script src="effects.js" defer></script>
+  <script src="cursor-effects.js" defer></script>
 </head>
 <body class="countdown-page">
   <canvas id="ambient-effects" aria-hidden="true"></canvas>
@@ -28,6 +29,9 @@
       <span class="time-separator" aria-hidden="true">:</span>
       <div class="time-unit"><span id="seconds">—</span><small>วินาที</small></div>
     </section>
+    <div class="countdown-loading" role="progressbar" aria-label="ความคืบหน้าสู่วันเกิดคุณพ่อ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span id="countdown-progress" class="countdown-loading-fill"></span>
+    </div>
     <p id="countdown-message" class="countdown-message" aria-live="polite"></p>
 
     <a class="button button-primary" href="birthday.html" aria-label="ไปหน้าเว็บหลัก"><div class="fx-pewpew" role="img" aria-label="ไปหน้าเว็บหลัก"><b aria-hidden="true" style="--i:0">ไ</b><b aria-hidden="true" style="--i:1">ป</b><b aria-hidden="true" style="--i:2">ห</b><b aria-hidden="true" style="--i:3">น้</b><b aria-hidden="true" style="--i:4">า</b><b aria-hidden="true" style="--i:5">เ</b><b aria-hidden="true" style="--i:6">ว็</b><b aria-hidden="true" style="--i:7">บ</b><b aria-hidden="true" style="--i:8">ห</b><b aria-hidden="true" style="--i:9">ลั</b><b aria-hidden="true" style="--i:10">ก</b></div><span aria-hidden="true">↗</span></a>
