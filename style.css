@@ -115,9 +115,12 @@ h1, h2, p { overflow-wrap: anywhere; }
 .time-unit > span.is-ticking { animation: countdown-number-tick .42s cubic-bezier(.2,.8,.25,1) both; }
 .time-unit small { color: var(--muted); font-size: .76rem; }
 .time-separator { align-self: start; padding-top: 5px; color: #b2a78f; font-size: 1.5rem; }
-.countdown-loading { width: min(78%, 280px); height: 4px; margin: 18px auto 0; overflow: hidden; border-radius: 999px; background: rgba(145,167,143,.2); }
-.countdown-loading-fill { position: relative; display: block; width: 0; height: 100%; overflow: hidden; border-radius: inherit; background: linear-gradient(90deg, #91a78f, #d1ad75); box-shadow: 0 0 9px rgba(209,173,117,.45); transition: width 1s linear; }
-.countdown-loading-fill::after { position: absolute; top: 0; bottom: 0; left: -45%; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); content: ""; animation: countdown-loading-shine 1.4s ease-in-out infinite; }
+.countdown-progress-labels { position: relative; display: flex; width: min(78%, 280px); justify-content: flex-end; margin: 16px auto 5px; color: var(--muted); font-size: .68rem; }
+.countdown-progress-labels span:first-child { position: absolute; left: 50%; transform: translateX(-50%); }
+.countdown-progress { position: relative; width: min(78%, 280px); height: 4px; margin: 0 auto; border-radius: 999px; background: rgba(145,167,143,.2); }
+.countdown-progress-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--green), var(--gold), #fff1c8); box-shadow: 0 0 9px rgba(209,173,117,.45); transition: width 1s linear; }
+.countdown-progress-start { position: absolute; z-index: 1; top: 50%; left: 50%; width: 2px; height: 12px; border-radius: 2px; background: #fff1c8; box-shadow: 0 0 6px rgba(255,241,200,.8); transform: translate(-50%, -50%); }
+.countdown-progress-marker { position: absolute; top: 50%; left: var(--progress, 0%); width: 11px; height: 11px; border: 2px solid #fff1c8; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(255,241,200,.9); transform: translate(-50%, -50%); animation: countdown-progress-pulse 1.5s ease-in-out infinite; }
 .countdown-message { min-height: 24px; margin: 8px 0 15px; color: var(--green); font-weight: 600; }
 .button {
   display: inline-flex;
@@ -387,7 +390,7 @@ h1, h2, p { overflow-wrap: anywhere; }
   68% { opacity: 1; filter: blur(0); transform: translateY(-2px) scale(1.06); }
   100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
 }
-@keyframes countdown-loading-shine { to { left: 100%; } }
+@keyframes countdown-progress-pulse { 50% { box-shadow: 0 0 16px rgba(255,241,200,1); transform: translate(-50%, -50%) scale(1.22); } }
 @keyframes cursor-sparkle {
   0% { opacity: 0; transform: translate(-50%, -50%) scale(.25) rotate(0); }
   12% { opacity: 1; }
@@ -486,6 +489,6 @@ h1, h2, p { overflow-wrap: anywhere; }
   .fx-vapor, .fx-vapor::before, .fx-vapor::after { animation: none !important; }
   .fx-vapor::before, .fx-vapor::after { display: none; }
   .cursor-trail-layer { display: none; }
-  .countdown-loading-fill { transition: none; }
-  .countdown-loading-fill::after { display: none; }
+  .countdown-progress-fill { transition: none; }
+  .countdown-progress-marker { animation: none; }
 }

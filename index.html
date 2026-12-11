@@ -29,8 +29,14 @@
       <span class="time-separator" aria-hidden="true">:</span>
       <div class="time-unit"><span id="seconds">—</span><small>วินาที</small></div>
     </section>
-    <div class="countdown-loading" role="progressbar" aria-label="ความคืบหน้าสู่วันเกิดคุณพ่อ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <span id="countdown-progress" class="countdown-loading-fill"></span>
+    <div class="countdown-progress-labels" aria-hidden="true">
+      <span>๕๘ ขวบ</span>
+      <span>๖๐ ขวบ</span>
+    </div>
+    <div id="countdown-progress" class="countdown-progress" role="progressbar" aria-label="ความคืบหน้าจากอายุ 58 ปีถึงเป้าหมาย 60 ปี" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span id="countdown-progress-fill" class="countdown-progress-fill"></span>
+      <span class="countdown-progress-start" aria-hidden="true"></span>
+      <span class="countdown-progress-marker" aria-hidden="true"></span>
     </div>
     <p id="countdown-message" class="countdown-message" aria-live="polite"></p>
 

@@ -1,7 +1,6 @@
 (() => {
   const targetDate = new Date(2026, 11, 27, 0, 0, 0);
-  const countdownStart = new Date(targetDate.getFullYear() - 1, targetDate.getMonth(), targetDate.getDate()).getTime();
-  const countdownDuration = targetDate.getTime() - countdownStart;
+  const goalDate = new Date(2028, 11, 27, 0, 0, 0);
   const units = {
     days: document.getElementById("days"),
     hours: document.getElementById("hours"),
@@ -10,12 +9,16 @@
   };
   const message = document.getElementById("countdown-message");
   const progressBar = document.getElementById("countdown-progress");
+  const progressFill = document.getElementById("countdown-progress-fill");
 
-  function updateProgress(now) {
-    const progress = Math.min(1, Math.max(0, (now - countdownStart) / countdownDuration));
-    const percent = progress * 100;
-    progressBar.style.width = `${percent}%`;
-    progressBar.parentElement.setAttribute("aria-valuenow", String(Math.round(percent)));
+  function updateAgeProgress(now) {
+    const duration = goalDate.getTime() - targetDate.getTime();
+    const elapsed = now - targetDate.getTime();
+    const progress = 50 + Math.min(1, Math.max(0, elapsed / duration)) * 50;
+    progressFill.style.width = `${progress}%`;
+    progressBar.style.setProperty("--progress", `${progress}%`);
+    progressBar.setAttribute("aria-valuenow", progress.toFixed(4));
+    progressBar.setAttribute("aria-valuetext", `${progress.toFixed(2)}% จากอายุ 58 ถึง 60 ปี`);
   }
 
   function updateUnit(unit, value) {
@@ -33,7 +36,7 @@
   function updateCountdown() {
     const now = Date.now();
     const remaining = targetDate.getTime() - now;
-    updateProgress(now);
+    updateAgeProgress(now);
 
     if (remaining <= 0) {
       Object.values(units).forEach((unit) => updateUnit(unit, "00"));
