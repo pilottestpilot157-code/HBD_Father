@@ -1,220 +1,222 @@
 (() => {
-  const databaseName = "dad-birthday-album";
-  const storeName = "media";
-  const input = document.getElementById("media-input");
-  const dropZone = document.getElementById("drop-zone");
+  const config = window.ALBUM_CONFIG;
   const gallery = document.getElementById("gallery");
-  const emptyState = document.getElementById("empty-state");
+  const status = document.getElementById("gallery-status");
   const count = document.getElementById("media-count");
-  const status = document.getElementById("upload-status");
-  const heartsLayer = document.getElementById("floating-hearts");
-  let objectUrls = [];
+  const uploadButton = document.getElementById("drive-upload-button");
+  const uploadStatus = document.getElementById("upload-status");
+  let tokenClient = null;
+  let accessToken = null;
 
-  function createFloatingHeart() {
-    if (!heartsLayer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const heart = document.createElement("span");
-    heart.className = "floating-heart";
-    heart.textContent = Math.random() > .35 ? "♡" : "♥";
-    heart.style.left = `${Math.random() * 100}%`;
-    heart.style.fontSize = `${12 + Math.random() * 13}px`;
-    heart.style.setProperty("--heart-duration", `${7 + Math.random() * 5}s`);
-    heart.style.setProperty("--heart-drift", `${-55 + Math.random() * 110}px`);
-    heart.style.opacity = `${.35 + Math.random() * .35}`;
-    heartsLayer.append(heart);
-    heart.addEventListener("animationend", () => heart.remove(), { once: true });
+  function showSetupMessage(message) {
+    status.textContent = message;
+    gallery.setAttribute("aria-busy", "false");
   }
 
-  function createHeartBurst() {
-    if (!heartsLayer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    for (let index = 0; index < 8; index += 1) {
-      const heart = document.createElement("span");
-      heart.className = "heart-burst";
-      heart.textContent = index % 3 === 0 ? "♥" : "♡";
-      heart.style.left = `${38 + Math.random() * 24}%`;
-      heart.style.fontSize = `${14 + Math.random() * 12}px`;
-      heart.style.setProperty("--burst-x", `${-140 + Math.random() * 280}px`);
-      heart.style.setProperty("--burst-rotate", `${-35 + Math.random() * 70}deg`);
-      heart.style.animationDelay = `${index * 35}ms`;
-      heartsLayer.append(heart);
-      heart.addEventListener("animationend", () => heart.remove(), { once: true });
+  function createFileLink(file) {
+    const link = document.createElement("a");
+    link.className = "media-card";
+    link.href = file.webViewLink || `https://drive.google.com/file/d/${encodeURIComponent(file.id)}/view`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", `เปิด ${file.name} ใน Google Drive`);
+
+    if (file.thumbnailLink) {
+      const image = document.createElement("img");
+      image.className = "media-preview";
+      image.src = file.thumbnailLink;
+      image.alt = file.name;
+      image.loading = "lazy";
+      link.append(image);
+    } else {
+      const placeholder = document.createElement("span");
+      placeholder.className = "media-placeholder";
+      const icon = document.createElement("span");
+      icon.className = "media-placeholder-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = file.mimeType.startsWith("video/") ? "▶" : "♡";
+      const name = document.createElement("span");
+      name.textContent = file.name;
+      placeholder.append(icon, name);
+      link.append(placeholder);
     }
-  }
 
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for (let index = 0; index < 5; index += 1) {
-      setTimeout(createFloatingHeart, index * 600);
+    if (file.mimeType.startsWith("video/") && file.thumbnailLink) {
+      const playIcon = document.createElement("span");
+      playIcon.className = "media-play";
+      playIcon.setAttribute("aria-hidden", "true");
+      playIcon.textContent = "▶";
+      link.append(playIcon);
     }
-    setInterval(createFloatingHeart, 1500);
+
+    const caption = document.createElement("span");
+    caption.className = "media-name";
+    caption.textContent = file.name;
+    link.append(caption);
+    return link;
   }
 
-  function openDatabase() {
-    return new Promise((resolve, reject) => {
-      const request = indexedDB.open(databaseName, 1);
-      request.onupgradeneeded = () => {
-        request.result.createObjectStore(storeName, { keyPath: "id", autoIncrement: true });
-      };
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error || new Error("เปิดฐานข้อมูลไม่สำเร็จ"));
-    });
-  }
+  async function fetchFiles() {
+    const files = [];
+    let pageToken = "";
 
-  async function withStore(mode, action) {
-    const database = await openDatabase();
-    return new Promise((resolve, reject) => {
-      const transaction = database.transaction(storeName, mode);
-      const request = action(transaction.objectStore(storeName));
-      transaction.oncomplete = () => {
-        database.close();
-        resolve(request.result);
-      };
-      transaction.onerror = () => {
-        database.close();
-        reject(transaction.error || new Error("บันทึกข้อมูลไม่สำเร็จ"));
-      };
-      transaction.onabort = () => {
-        database.close();
-        reject(transaction.error || new Error("ยกเลิกการบันทึกข้อมูล"));
-      };
-    });
-  }
+    do {
+      const url = new URL("https://www.googleapis.com/drive/v3/files");
+      url.searchParams.set("q", `'${config.folderId}' in parents and trashed = false`);
+      url.searchParams.set("fields", "nextPageToken,files(id,name,mimeType,thumbnailLink,webViewLink)");
+      url.searchParams.set("orderBy", "createdTime desc");
+      url.searchParams.set("pageSize", "100");
+      url.searchParams.set("key", config.apiKey);
+      if (pageToken) url.searchParams.set("pageToken", pageToken);
 
-  async function getAllMedia() {
-    return withStore("readonly", (store) => store.getAll());
-  }
-
-  function formatDate(timestamp) {
-    return new Intl.DateTimeFormat("th-TH", { dateStyle: "medium" }).format(timestamp);
-  }
-
-  function renderMedia(items) {
-    objectUrls.forEach((url) => URL.revokeObjectURL(url));
-    objectUrls = [];
-    gallery.querySelectorAll(".media-card").forEach((card) => card.remove());
-    emptyState.hidden = items.length > 0;
-    count.textContent = items.length ? `${items.length} รายการ` : "";
-
-    items.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "media-card";
-      const url = URL.createObjectURL(item.file);
-      objectUrls.push(url);
-
-      const media = item.type.startsWith("video/")
-        ? document.createElement("video")
-        : document.createElement("img");
-      media.className = "media-preview";
-      media.src = url;
-      if (media instanceof HTMLVideoElement) {
-        media.controls = true;
-        media.preload = "metadata";
-        media.playsInline = true;
-        media.setAttribute("aria-label", item.name);
-      } else {
-        media.alt = item.name;
-        media.loading = "lazy";
+      const response = await fetch(url);
+      const result = await response.json();
+      if (!response.ok) {
+        if (response.status === 403) {
+          throw new Error("Google ปฏิเสธคำขอ ตรวจสอบว่าเปิด Drive API, จำกัด API key ให้ใช้ Drive API และแชร์โฟลเดอร์เป็นผู้ดูได้");
+        }
+        throw new Error(result.error?.message || `Google Drive API ตอบกลับ ${response.status}`);
       }
 
-      const details = document.createElement("div");
-      details.className = "media-details";
-      const fileName = document.createElement("span");
-      fileName.className = "media-name";
-      fileName.textContent = item.name;
-      const date = document.createElement("span");
-      date.className = "media-date";
-      date.textContent = formatDate(item.addedAt);
-      details.append(fileName, date);
+      files.push(...(result.files || []));
+      pageToken = result.nextPageToken || "";
+    } while (pageToken);
 
-      const removeButton = document.createElement("button");
-      removeButton.className = "delete-button";
-      removeButton.type = "button";
-      removeButton.textContent = "ลบ";
-      removeButton.setAttribute("aria-label", `ลบ ${item.name}`);
-      removeButton.addEventListener("click", async () => {
-        removeButton.disabled = true;
-        try {
-          await withStore("readwrite", (store) => store.delete(item.id));
-        } catch (error) {
-          removeButton.disabled = false;
-          status.textContent = `ลบไฟล์ไม่สำเร็จ: ${error.message}`;
-          return;
-        }
-        try {
-          await refreshGallery();
-          status.textContent = `ลบ “${item.name}” แล้ว`;
-          createHeartBurst();
-        } catch (error) {
-          status.textContent = `ลบ “${item.name}” แล้ว แต่โหลดอัลบั้มไม่สำเร็จ: ${error.message}`;
-        }
-      });
+    return files.filter((file) => file.mimeType?.startsWith("image/") || file.mimeType?.startsWith("video/"));
+  }
 
-      card.append(media, details, removeButton);
-      gallery.append(card);
+  function loadScript(source, isReady) {
+    if (isReady()) return Promise.resolve();
+
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = source;
+      script.async = true;
+      script.onload = () => isReady() ? resolve() : reject(new Error("Google library ไม่พร้อมใช้งาน"));
+      script.onerror = () => reject(new Error("โหลด Google library ไม่สำเร็จ"));
+      document.head.append(script);
     });
   }
 
-  async function refreshGallery() {
-    const items = await getAllMedia();
-    items.sort((first, second) => second.addedAt - first.addedAt);
-    renderMedia(items);
+  function loadPickerLibrary() {
+    return new Promise((resolve, reject) => {
+      window.gapi.load("picker", {
+        callback: resolve,
+        onerror: () => reject(new Error("โหลด Google Picker ไม่สำเร็จ")),
+        timeout: 10000,
+        ontimeout: () => reject(new Error("โหลด Google Picker หมดเวลา")),
+      });
+    });
   }
 
-  async function saveFiles(files) {
-    const acceptedFiles = Array.from(files).filter((file) =>
-      file.type.startsWith("image/") || file.type.startsWith("video/")
-    );
-    if (acceptedFiles.length === 0) {
-      status.textContent = "ไม่พบไฟล์รูปภาพหรือวิดีโอที่รองรับ";
+  function handlePickerResponse(data) {
+    uploadButton.disabled = false;
+    if (data.action === window.google.picker.Action.CANCEL) {
+      uploadStatus.textContent = "ยกเลิกการอัปโหลดแล้ว";
+      return;
+    }
+    if (data.action !== window.google.picker.Action.PICKED) return;
+
+    const uploadedFiles = data[window.google.picker.Response.DOCUMENTS] || [];
+    uploadStatus.textContent = `อัปโหลด ${uploadedFiles.length} ไฟล์แล้ว กำลังอัปเดตอัลบั้ม…`;
+    loadGallery();
+  }
+
+  function openUploadPicker() {
+    const uploadView = new window.google.picker.DocsUploadView();
+    uploadView.setParent(config.folderId);
+    const picker = new window.google.picker.PickerBuilder()
+      .setDeveloperKey(config.apiKey)
+      .setAppId(config.appId)
+      .setOAuthToken(accessToken)
+      .setOrigin(window.location.origin)
+      .setSelectableMimeTypes("image/jpeg,image/png,image/gif,image/webp,image/heic,video/mp4,video/webm,video/quicktime")
+      .enableFeature(window.google.picker.Feature.MULTISELECT_ENABLED)
+      .addView(uploadView)
+      .setCallback(handlePickerResponse)
+      .build();
+    picker.setVisible(true);
+    uploadStatus.textContent = "เลือกไฟล์ในหน้าต่าง Google Picker เพื่ออัปโหลด";
+  }
+
+  function handleTokenResponse(response) {
+    if (response.error) {
+      uploadButton.disabled = false;
+      uploadStatus.textContent = `เชื่อมต่อ Google ไม่สำเร็จ: ${response.error_description || response.error}`;
       return;
     }
 
-    status.textContent = `กำลังเพิ่ม ${acceptedFiles.length} ไฟล์…`;
-    let saved = 0;
+    accessToken = response.access_token;
     try {
-      for (const file of acceptedFiles) {
-        await withStore("readwrite", (store) => store.add({
-          name: file.name,
-          type: file.type,
-          file,
-          addedAt: Date.now(),
-        }));
-        saved += 1;
-      }
-      await refreshGallery();
-      status.textContent = `เพิ่ม ${saved} ไฟล์เรียบร้อยแล้ว`;
-      createHeartBurst();
+      openUploadPicker();
     } catch (error) {
-      let refreshError = "";
-      try {
-        await refreshGallery();
-      } catch (loadError) {
-        refreshError = ` และโหลดอัลบั้มไม่สำเร็จ: ${loadError.message}`;
-      }
-      status.textContent = `เพิ่มไฟล์ไม่สำเร็จ (${saved}/${acceptedFiles.length} ไฟล์): ${error.message}${refreshError}`;
+      uploadButton.disabled = false;
+      uploadStatus.textContent = `เปิดหน้าต่างอัปโหลดไม่สำเร็จ: ${error.message}`;
     }
   }
 
-  input.addEventListener("change", async () => {
-    await saveFiles(input.files);
-    input.value = "";
-  });
+  async function initializeUploader() {
+    if (!config?.apiKey || !config.clientId || !config.appId) {
+      uploadStatus.textContent = "ตั้งค่า apiKey, clientId และ appId ใน album-config.js ตามขั้นตอนใน README.md";
+      return;
+    }
 
-  ["dragenter", "dragover"].forEach((eventName) => {
-    dropZone.addEventListener(eventName, (event) => {
-      event.preventDefault();
-      dropZone.classList.add("is-dragging");
-    });
-  });
-  ["dragleave", "drop"].forEach((eventName) => {
-    dropZone.addEventListener(eventName, (event) => {
-      event.preventDefault();
-      dropZone.classList.remove("is-dragging");
-    });
-  });
-  dropZone.addEventListener("drop", async (event) => {
-    await saveFiles(event.dataTransfer.files);
-  });
+    try {
+      await Promise.all([
+        loadScript("https://accounts.google.com/gsi/client", () => Boolean(window.google?.accounts?.oauth2)),
+        loadScript("https://apis.google.com/js/api.js", () => Boolean(window.gapi)),
+      ]);
+      await loadPickerLibrary();
+      tokenClient = window.google.accounts.oauth2.initTokenClient({
+        client_id: config.clientId,
+        scope: "https://www.googleapis.com/auth/drive.file",
+        callback: handleTokenResponse,
+        error_callback: (error) => {
+          uploadButton.disabled = false;
+          uploadStatus.textContent = `เชื่อมต่อ Google ไม่สำเร็จ: ${error.message || error.type}`;
+        },
+      });
+      uploadButton.disabled = false;
+      uploadStatus.textContent = "กดปุ่มเพื่อเลือกไฟล์และอัปโหลดด้วยบัญชี Google ที่มีสิทธิ์แก้ไขโฟลเดอร์";
+    } catch (error) {
+      uploadStatus.textContent = `เตรียมระบบอัปโหลดไม่สำเร็จ: ${error.message}`;
+    }
+  }
 
-  refreshGallery().catch((error) => {
-    status.textContent = `โหลดอัลบั้มไม่สำเร็จ: ${error.message}`;
+  async function loadGallery() {
+    if (!config?.folderId || !config.apiKey) {
+      showSetupMessage("ตั้งค่า API key ใน album-config.js และดูขั้นตอนใน README.md เพื่อโหลดรูปจาก Google Drive");
+      return;
+    }
+
+    try {
+      const files = await fetchFiles();
+      gallery.replaceChildren();
+      count.textContent = files.length ? `${files.length} รายการ` : "";
+      if (files.length === 0) {
+        showSetupMessage("ยังไม่มีรูปหรือวิดีโอในโฟลเดอร์นี้");
+        return;
+      }
+
+      files.forEach((file) => gallery.append(createFileLink(file)));
+      status.textContent = "";
+      gallery.setAttribute("aria-busy", "false");
+    } catch (error) {
+      showSetupMessage(`โหลดรูปจาก Google Drive ไม่สำเร็จ: ${error.message}`);
+    }
+  }
+
+  loadGallery();
+  initializeUploader();
+  uploadButton.addEventListener("click", () => {
+    if (!tokenClient) return;
+    uploadButton.disabled = true;
+    uploadStatus.textContent = "กำลังเชื่อมต่อบัญชี Google…";
+    try {
+      tokenClient.requestAccessToken({ prompt: accessToken ? "" : "consent" });
+    } catch (error) {
+      uploadButton.disabled = false;
+      uploadStatus.textContent = `ขอสิทธิ์ Google ไม่สำเร็จ: ${error.message}`;
+    }
   });
 })();

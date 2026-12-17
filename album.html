@@ -7,6 +7,7 @@
   <meta name="description" content="อัลบั้มภาพและวิดีโอความทรงจำของครอบครัว">
   <title>อัลบั้มความทรงจำ</title>
   <link rel="stylesheet" href="style.css">
+  <script src="album-config.js" defer></script>
   <script src="album.js" defer></script>
   <script src="cursor-effects.js" defer></script>
 </head>
@@ -24,25 +25,21 @@
     <h1>อัลบั้ม<span>ความทรงจำ</span></h1>
     <p class="album-intro">เก็บภาพและช่วงเวลาดี ๆ ของครอบครัวไว้ด้วยกัน</p>
 
-    <label class="upload-box" id="drop-zone" for="media-input">
-      <span class="upload-icon" aria-hidden="true">＋</span>
-      <span class="upload-title">เพิ่มรูปภาพหรือวิดีโอ</span>
-      <span class="upload-hint">กดเพื่อเลือกไฟล์ หรือลากไฟล์มาวางที่นี่</span>
-      <span class="upload-formats">รองรับ JPG, PNG, GIF, WEBP, MP4, WEBM และ MOV</span>
-    </label>
-    <input id="media-input" class="visually-hidden" type="file" accept="image/*,video/*" multiple>
-    <p id="upload-status" class="upload-status" role="status" aria-live="polite"></p>
+    <div class="drive-upload-panel">
+      <p>เลือกไฟล์แล้วอัปโหลดเข้าโฟลเดอร์อัลบั้มบน Google Drive ได้จากหน้านี้</p>
+      <button id="drive-upload-button" class="button button-primary" type="button" disabled>อัปโหลดรูปไป Google Drive <span aria-hidden="true">↗</span></button>
+      <p id="upload-status" class="drive-upload-hint" role="status" aria-live="polite">กำลังเตรียมระบบอัปโหลด…</p>
+    </div>
 
     <section class="gallery-section" aria-labelledby="gallery-heading">
       <div class="gallery-heading">
         <h2 id="gallery-heading">ช่วงเวลาดี ๆ</h2>
-        <span id="media-count" class="media-count"></span>
+        <span id="media-count" class="media-count" aria-live="polite"></span>
       </div>
-      <div id="gallery" class="gallery">
-        <p id="empty-state" class="empty-state">อัลบั้มยังว่างอยู่ เพิ่มรูปหรือวิดีโอแรกได้เลย ♡</p>
-      </div>
+      <p id="gallery-status" class="gallery-status" role="status" aria-live="polite">กำลังโหลดอัลบั้ม…</p>
+      <div id="gallery" class="gallery" aria-busy="true"></div>
     </section>
-    <p class="storage-note">ไฟล์จะถูกเก็บไว้ในเบราว์เซอร์นี้ และไม่ถูกอัปโหลดไปที่อื่น</p>
+    <p class="storage-note">รูปและวิดีโอในโฟลเดอร์นี้จะมองเห็นได้โดยทุกคนที่มีลิงก์</p>
     <a class="text-link album-back-link" href="birthday.html">← กลับไปหน้าคำอวยพร</a>
   </main>
   <p class="site-credit">Presented by Kitkawin Ninlaphan</p>
