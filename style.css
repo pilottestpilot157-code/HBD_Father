@@ -18,7 +18,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; }
 a { color: inherit; }
 button, input { font: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; clip-path: inset(50%); }
@@ -486,9 +486,9 @@ h1, h2, p { overflow-wrap: anywhere; }
   100% { opacity: 0; transform: translate3d(var(--burst-x), -180px, 0) rotate(var(--burst-rotate)) scale(1.25); }
 }
 @media (max-width: 520px) {
-  .countdown-page { padding: 28px 16px; }
-  .welcome-card { padding: clamp(24px, 7vw, 38px) clamp(0px, 3vw, 10px) 25px; }
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .countdown-page { min-height: 100svh; padding: max(18px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom)); }
+  .welcome-card { width: 100%; max-width: 420px; padding: clamp(20px, 6vw, 32px) 6px 22px; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .countdown-page .eyebrow { gap: clamp(6px, 2vw, 12px); font-size: clamp(.52rem, 2.4vw, .68rem); }
   .countdown-page .eyebrow-line { width: clamp(14px, 5vw, 25px); }
   .countdown-page .sun-mark { margin-top: clamp(20px, 6vw, 30px); }
@@ -498,16 +498,37 @@ h1, h2, p { overflow-wrap: anywhere; }
   .countdown-page .time-unit > span { font-size: clamp(1.45rem, 7vw, 2.1rem); }
   .countdown-page .time-separator { font-size: clamp(1.1rem, 5vw, 1.5rem); }
   .countdown-page .button { max-width: 100%; padding-inline: clamp(16px, 5vw, 26px); }
-  .site-header { width: calc(100% - 32px); height: 68px; }
-  .site-header nav { gap: clamp(6px, 2vw, 14px); }
+  .site-header { width: calc(100% - 24px); min-height: 68px; height: auto; gap: 8px; padding: 8px 0; }
+  .site-header nav { min-width: 0; flex-wrap: wrap; justify-content: flex-end; gap: clamp(5px, 1.8vw, 12px); }
   .site-header nav a { font-size: clamp(.64rem, 2.4vw, .76rem); white-space: nowrap; }
-  .brand { font-size: clamp(.72rem, 2.8vw, .86rem); white-space: nowrap; }
-  .album-content { width: calc(100% - 32px); padding-top: 42px; }
+  .brand { max-width: 42%; font-size: clamp(.72rem, 2.8vw, .86rem); line-height: 1.25; }
+  .album-content { width: calc(100% - 24px); min-height: 100svh; padding-top: 34px; padding-bottom: max(30px, env(safe-area-inset-bottom)); }
+  .album-content h1 { font-size: clamp(2rem, 9vw, 3rem); }
+  .media-name { font-size: .7rem; }
   .fx-pewpew { font-size: 16px; }
   .fx-vapor { font-size: 12px; }
-  .family-chat { width: calc(100% - 32px); padding: 16px; }
+  .birthday-content { min-height: calc(100svh - 68px); padding: 36px 12px max(36px, env(safe-area-inset-bottom)); }
+  .birthday-content h1 { font-size: clamp(2rem, 10vw, 3.1rem); }
+  .birthday-stamp { width: 68px; height: 68px; margin-bottom: 14px; }
+  .birthday-wish { padding: 18px 14px; font-size: clamp(.96rem, 4vw, 1.12rem); line-height: 1.75; }
+  .family-chat { width: calc(100% - 24px); margin-bottom: max(60px, env(safe-area-inset-bottom)); padding: 14px; }
   .chat-window { padding: 12px; }
   .chat-message { max-width: 94%; }
+  .chat-composer { gap: 6px; }
+  .chat-composer input { width: 100%; }
+  .ezdonate-content { min-height: calc(100svh - 68px); padding-inline: 12px; }
+  .ezdonate-panel { width: 100%; padding: 22px 14px; }
+  .ezdonate-qr { width: min(100%, 280px); }
+}
+@media (max-width: 360px) {
+  .site-header { align-items: center; }
+  .brand { max-width: 38%; }
+  .site-header nav { max-width: 62%; gap: 4px 8px; }
+  .site-header nav a { font-size: .62rem; }
+  .birthday-page .countdown-page { padding-inline: 8px; }
+  .gallery { gap: 6px; }
+  .family-chat-heading { align-items: flex-start; }
+  .chat-status { white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
