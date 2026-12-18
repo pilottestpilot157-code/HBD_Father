@@ -566,7 +566,7 @@ h1, h2, p { overflow-wrap: anywhere; }
   background: radial-gradient(ellipse at 50% 45%, rgba(196,154,70,.14), transparent 58%), #050505;
 }
 .countdown-page .eyebrow-line { background: rgba(229,190,103,.7); }
-.countdown-page .sun-mark { border-color: rgba(229,190,103,.7); }
+.countdown-page .sun-mark { border-color: rgba(229,190,103,.7); animation: birthday-glow 3s ease-in-out infinite; }
 .countdown-page .welcome-card h1 span { color: var(--gold); background: linear-gradient(100deg, #a77c2f 12%, #f1d991 35%, #fff4d1 50%, #f1d991 65%, #a77c2f 88%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .countdown-page .time-separator { color: #d8b15e; }
 .countdown-page .countdown-progress { border-color: rgba(216,177,94,.55); background: rgba(216,177,94,.12); }
