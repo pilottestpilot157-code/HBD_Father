@@ -227,6 +227,7 @@ h1, h2, p { overflow-wrap: anywhere; }
 .birthday-page .site-header nav a:hover { color: #f1cf79; }
 .birthday-page .running-kids { display: none; }
 .birthday-sparkles { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.birthday-fireworks { position: fixed; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .birthday-sparkles span { position: absolute; color: rgba(229,190,103,.78); font-size: 1rem; animation: birthday-twinkle 4s ease-in-out infinite; }
 .birthday-sparkles span:nth-child(1) { top: 24%; left: 18%; }
 .birthday-sparkles span:nth-child(2) { top: 36%; left: 82%; animation-delay: -1s; }
