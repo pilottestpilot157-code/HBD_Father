@@ -9,8 +9,14 @@
   <link rel="stylesheet" href="style.css?v=black-gold">
   <script src="birthday-fireworks.js" defer></script>
   <script src="cursor-effects.js" defer></script>
+  <script src="background-music.js" defer></script>
 </head>
 <body class="birthday-page">
+  <audio id="background-music" src="assets/foreversong.mp3" autoplay loop preload="auto"></audio>
+  <div class="background-music-control">
+    <span class="background-music-note"><strong>ช่วยเปิดเสียงด้วย มีเพลงเพราะ ๆ ให้ฟัง</strong></span>
+    <button id="background-music-toggle" class="background-music-toggle" type="button" aria-label="เล่นเพลง" aria-pressed="false" title="เล่นเพลง"><span aria-hidden="true">▶</span></button>
+  </div>
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-mark">✦</span> วันพิเศษของคุณพ่อ</a>
     <nav aria-label="เมนูหลัก">
