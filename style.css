@@ -552,3 +552,57 @@ h1, h2, p { overflow-wrap: anywhere; }
 .birthday-page .text-link { color: #e2c77f; text-decoration-color: rgba(229,190,103,.55); }
 .birthday-page .text-link:hover { text-decoration-color: #f1d991; }
 .birthday-page .site-credit { border-color: rgba(216,177,94,.22); background: rgba(8,7,5,.82); color: #c8b580; }
+
+.countdown-page {
+  --paper: #050505;
+  --ink: #f7f2e7;
+  --muted: #c0b38f;
+  --green: #d6b35f;
+  --green-dark: #aa8436;
+  --gold: #d8b15e;
+  --line: rgba(216,177,94,.28);
+  color-scheme: dark;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 45%, rgba(196,154,70,.14), transparent 58%), #050505;
+}
+.countdown-page .eyebrow-line { background: rgba(229,190,103,.7); }
+.countdown-page .sun-mark { border-color: rgba(229,190,103,.7); }
+.countdown-page .welcome-card h1 span { color: var(--gold); background: linear-gradient(100deg, #a77c2f 12%, #f1d991 35%, #fff4d1 50%, #f1d991 65%, #a77c2f 88%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.countdown-page .time-separator { color: #d8b15e; }
+.countdown-page .countdown-progress { border-color: rgba(216,177,94,.55); background: rgba(216,177,94,.12); }
+.countdown-page .countdown-progress::after { background: repeating-linear-gradient(to right, transparent 0, transparent calc(25% - 1px), rgba(5,5,5,.8) calc(25% - 1px), rgba(5,5,5,.8) 25%); }
+.countdown-page .countdown-progress-fill { background: linear-gradient(90deg, #a77c2f, #f1d991); }
+.countdown-page .countdown-message { color: #e2c77f; }
+.countdown-page .button-primary { color: #17120a; }
+.countdown-page .fx-pewpew { --ink-2: #f1d991; --ink-3: #aa8436; }
+.countdown-page .text-link { color: #e2c77f; text-decoration-color: rgba(229,190,103,.55); }
+.countdown-page .text-link:hover { text-decoration-color: #f1d991; }
+.countdown-page .footer-note { color: #c0b38f; }
+.countdown-page .floating-orb { border-color: rgba(216,177,94,.2); }
+.countdown-page .site-credit { border-color: rgba(216,177,94,.22); background: rgba(8,7,5,.82); color: #c8b580; }
+
+.album-page {
+  --paper: #050505;
+  --ink: #f7f2e7;
+  --muted: #c0b38f;
+  --green: #d6b35f;
+  --green-dark: #aa8436;
+  --gold: #d8b15e;
+  --line: rgba(216,177,94,.28);
+  color-scheme: dark;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 12%, rgba(196,154,70,.12), transparent 42%), #050505;
+}
+.album-page .site-header { border-bottom-color: rgba(216,177,94,.24); }
+.album-page .brand,
+.album-page .site-header nav a { color: #eee3c5; }
+.album-page .site-header nav a:hover { color: #f1cf79; }
+.album-page .floating-heart,
+.album-page .heart-burst { color: rgba(229,190,103,.72); }
+.album-page .floating-heart { filter: drop-shadow(0 3px 5px rgba(229,190,103,.12)); }
+.album-page .album-content h1 span { color: var(--gold); background-image: linear-gradient(100deg, #a77c2f 12%, #f1d991 35%, #fff4d1 50%, #f1d991 65%, #a77c2f 88%); }
+.album-page .album-upload-panel { border-color: var(--line); background: rgba(12,11,9,.88); }
+.album-page .media-card { border-color: var(--line); background: #17130b; }
+.album-page .media-name { background: linear-gradient(transparent, rgba(0,0,0,.9)); color: #f7f2e7; }
+.album-page .gallery-empty { border-color: var(--line); }
+.album-page .site-credit { border-color: rgba(216,177,94,.22); background: rgba(8,7,5,.82); color: #c8b580; }
