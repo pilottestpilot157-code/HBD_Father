@@ -361,6 +361,7 @@ h1, h2, p { overflow-wrap: anywhere; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
 .media-card { position: relative; display: block; overflow: hidden; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 7px; background: #34483a; }
 .media-preview { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.media-card--portrait .media-preview { object-fit: contain; }
 .media-card:hover .media-preview, .media-card:focus-visible .media-preview { transform: scale(1.12); }
 .media-name { position: absolute; right: 0; bottom: 0; left: 0; overflow: hidden; padding: 28px 10px 9px; background: linear-gradient(transparent, rgba(20,31,24,.88)); color: #f1eee5; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
 .media-play { position: absolute; top: 50%; left: 50%; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(20,31,24,.58); color: #fff; font-size: 1rem; transform: translate(-50%, -50%); pointer-events: none; }

@@ -7,8 +7,6 @@
   <meta name="description" content="อัลบั้มภาพและวิดีโอความทรงจำของครอบครัว">
   <title>อัลบั้มความทรงจำ</title>
   <link rel="stylesheet" href="style.css">
-  <script src="album-config.js" defer></script>
-  <script src="album.js" defer></script>
   <script src="cursor-effects.js" defer></script>
 </head>
 <body class="album-page">
@@ -25,21 +23,49 @@
     <h1>อัลบั้ม<span>ความทรงจำ</span></h1>
     <p class="album-intro">เก็บภาพและช่วงเวลาดี ๆ ของครอบครัวไว้ด้วยกัน</p>
 
-    <div class="drive-upload-panel">
-      <p>เลือกไฟล์แล้วอัปโหลดเข้าโฟลเดอร์อัลบั้มบน Google Drive ได้จากหน้านี้</p>
-      <button id="drive-upload-button" class="button button-primary" type="button" disabled>อัปโหลดรูปไป Google Drive <span aria-hidden="true">↗</span></button>
-      <p id="upload-status" class="drive-upload-hint" role="status" aria-live="polite">กำลังเตรียมระบบอัปโหลด…</p>
-    </div>
-
     <section class="gallery-section" aria-labelledby="gallery-heading">
       <div class="gallery-heading">
         <h2 id="gallery-heading">ช่วงเวลาดี ๆ</h2>
-        <span id="media-count" class="media-count" aria-live="polite"></span>
       </div>
-      <p id="gallery-status" class="gallery-status" role="status" aria-live="polite">กำลังโหลดอัลบั้ม…</p>
-      <div id="gallery" class="gallery" aria-busy="true"></div>
+      <div id="gallery" class="gallery">
+        <a class="media-card media-card--portrait" href="assets/father-baby-snack-comic.png" target="_blank" rel="noopener noreferrer" aria-label="เปิดภาพคุณพ่อกับลูกน้อยและขนม">
+          <img class="media-preview" src="assets/previews/father-baby-snack-comic.webp" alt="ภาพวาดป๊อปอาร์ตของคุณพ่ออุ้มลูกน้อยพร้อมขนม" loading="lazy" decoding="async">
+          <span class="media-name">ช่วงเวลากับลูกน้อย</span>
+        </a>
+        <a class="media-card media-card--portrait" href="assets/garden-water-blessing-comic.png" target="_blank" rel="noopener noreferrer" aria-label="เปิดภาพรดน้ำขอพรในสวน">
+          <img class="media-preview" src="assets/previews/garden-water-blessing-comic.webp" alt="ภาพวาดคอมิกของครอบครัวรดน้ำขอพรในสวน" loading="lazy" decoding="async">
+          <span class="media-name">รดน้ำขอพรในสวน</span>
+        </a>
+        <a class="media-card media-card--portrait" href="assets/sunset-boardwalk-comic.png" target="_blank" rel="noopener noreferrer" aria-label="เปิดภาพคู่รักเดินเล่นริมแม่น้ำยามเย็น">
+          <img class="media-preview" src="assets/previews/sunset-boardwalk-comic.webp" alt="ภาพวาดคอมิกของคู่รักยืนชมพระอาทิตย์ตกริมแม่น้ำ" loading="lazy" decoding="async">
+          <span class="media-name">ความทรงจำยามเย็น</span>
+        </a>
+        <a class="media-card media-card--portrait" href="assets/family-ceremony-golden-bowl-comic.png" target="_blank" rel="noopener noreferrer" aria-label="เปิดภาพครอบครัวร่วมพิธีรอบขันทอง">
+          <img class="media-preview" src="assets/previews/family-ceremony-golden-bowl-comic.webp" alt="ภาพวาดคอมิกของครอบครัวร่วมพิธีอย่างอบอุ่นรอบขันทอง" loading="lazy" decoding="async">
+          <span class="media-name">พิธีอบอุ่นของครอบครัว</span>
+        </a>
+        <a class="media-card media-card--portrait" href="assets/graduation-portrait-comic.png" target="_blank" rel="noopener noreferrer" aria-label="เปิดภาพครอบครัวในวันรับปริญญา">
+          <img class="media-preview" src="assets/previews/graduation-portrait-comic.webp" alt="ภาพวาดคอมิกของครอบครัวสวมชุดครุยในวันรับปริญญา" loading="lazy" decoding="async">
+          <span class="media-name">ความภูมิใจวันรับปริญญา</span>
+        </a>
+        <a class="media-card media-card--portrait" href="assets/cafe-iced-coffee-comic.png" target="_blank" rel="noopener noreferrer" aria-label="เปิดภาพจิบกาแฟเย็นที่คาเฟ่">
+          <img class="media-preview" src="assets/previews/cafe-iced-coffee-comic.webp" alt="ภาพวาดสไตล์ป๊อปอาร์ตของคุณพ่อกำลังดื่มกาแฟเย็นที่คาเฟ่" loading="lazy" decoding="async">
+          <span class="media-name">จิบกาแฟเย็นที่คาเฟ่</span>
+        </a>
+        <a class="media-card media-card--portrait" href="assets/joyful-chibi-pillows.png" target="_blank" rel="noopener noreferrer" aria-label="เปิดภาพพอร์ตเทรตบนหมอน">
+          <img class="media-preview" src="assets/previews/joyful-chibi-pillows.webp" alt="ภาพพอร์ตเทรตสไตล์ชิบิของคุณพ่อยิ้มอยู่บนหมอน" loading="lazy" decoding="async">
+          <span class="media-name">รอยยิ้มแสนสุขบนหมอน</span>
+        </a>
+        <a class="media-card" href="assets/family-poolside-comic.png" target="_blank" rel="noopener noreferrer" aria-label="เปิดภาพครอบครัวเล่นน้ำในสระ">
+          <img class="media-preview" src="assets/previews/family-poolside-comic.webp" alt="ภาพวาดสไตล์คอมิกของคุณพ่อและลูก ๆ เล่นน้ำในสระ" loading="lazy" decoding="async">
+          <span class="media-name">วันสนุกริมสระ</span>
+        </a>
+        <a class="media-card media-card--portrait" href="assets/family-heart-pose-comic.png" target="_blank" rel="noopener noreferrer" aria-label="เปิดภาพคู่รักทำท่าหัวใจ">
+          <img class="media-preview" src="assets/previews/family-heart-pose-comic.webp" alt="ภาพวาดสไตล์คอมิกของคู่รักทำท่าหัวใจ" loading="lazy" decoding="async">
+          <span class="media-name">ท่าหัวใจแห่งความรัก</span>
+        </a>
+      </div>
     </section>
-    <p class="storage-note">รูปและวิดีโอในโฟลเดอร์นี้จะมองเห็นได้โดยทุกคนที่มีลิงก์</p>
     <a class="text-link album-back-link" href="birthday.html">← กลับไปหน้าคำอวยพร</a>
   </main>
   <p class="site-credit">Presented by Kitkawin Ninlaphan</p>
