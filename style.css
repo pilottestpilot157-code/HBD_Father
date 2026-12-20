@@ -125,6 +125,20 @@ h1, h2, p { overflow-wrap: anywhere; }
 .countdown-progress-scale { display: flex; width: min(78%, 280px); justify-content: space-between; margin: 4px auto 0; color: var(--muted); font-size: .58rem; font-variant-numeric: tabular-nums; }
 .countdown-progress-value { margin: 4px 0 0; color: var(--muted); font-size: .68rem; font-variant-numeric: tabular-nums; }
 .countdown-message { min-height: 24px; margin: 8px 0 15px; color: var(--green); font-weight: 600; }
+.gift-box { display: grid; justify-items: center; gap: 5px; margin: 0 auto 15px; padding: 5px 16px; border: 0; background: transparent; color: var(--gold); cursor: pointer; }
+.gift-box-art { position: relative; display: block; width: 110px; height: 82px; animation: gift-box-float 2.6s ease-in-out infinite; }
+.gift-box-base { position: absolute; z-index: 1; bottom: 5px; left: 20px; width: 70px; height: 47px; border: 1px solid #f1d991; border-radius: 2px 2px 6px 6px; background: linear-gradient(135deg, #9f332e, #6e201e); box-shadow: 0 7px 15px rgba(0,0,0,.24); }
+.gift-box-ribbon { position: absolute; z-index: 2; bottom: 5px; left: 50%; width: 12px; height: 47px; background: linear-gradient(90deg, #d8b15e, #fff0bd, #c99b42); transform: translateX(-50%); }
+.gift-box-lid { position: absolute; z-index: 3; bottom: 50px; left: 10px; width: 90px; height: 18px; border: 1px solid #fff0bd; border-radius: 3px; background: linear-gradient(90deg, #bd8f3d, #f1d991, #bd8f3d); box-shadow: 0 3px 8px rgba(0,0,0,.24); transform-origin: 16% 100%; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.gift-box-bow { position: absolute; top: -14px; left: 50%; width: 18px; height: 14px; border: 3px solid #f1d991; border-radius: 100% 10% 100% 10%; transform: translateX(-50%) rotate(-12deg); }
+.gift-box-bow::after { position: absolute; top: -3px; left: 5px; width: 18px; height: 14px; border: 3px solid #f1d991; border-radius: 10% 100% 10% 100%; content: ""; transform: rotate(28deg); }
+.gift-box-sparkle { position: absolute; top: 0; right: 3px; color: #fff0bd; font-size: 1.2rem; opacity: 0; transform: scale(.3); }
+.gift-box.is-open .gift-box-lid { transform: translate(-13px, -28px) rotate(-34deg); }
+.gift-box.is-open .gift-box-sparkle { animation: gift-box-sparkle .8s .2s ease-out both; }
+.gift-box-label { font-size: .76rem; font-weight: 600; }
+.gift-box:focus-visible { border-radius: 8px; outline: 2px solid #fff0bd; outline-offset: 3px; }
+.gift-box:hover .gift-box-art { filter: drop-shadow(0 0 9px rgba(241,217,145,.32)); }
+.gift-message { min-height: 1.4em; margin: -10px 0 14px; color: var(--muted); font-size: .72rem; }
 .button {
   display: inline-flex;
   min-height: 49px;
@@ -399,6 +413,8 @@ h1, h2, p { overflow-wrap: anywhere; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 @keyframes slow-turn { to { transform: rotate(360deg); } }
+@keyframes gift-box-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes gift-box-sparkle { 0% { opacity: 0; transform: scale(.3) rotate(-25deg); } 55% { opacity: 1; transform: scale(1.3) rotate(15deg); } 100% { opacity: 0; transform: scale(.8) rotate(35deg); } }
 @keyframes countdown-number-tick {
   0% { opacity: .5; filter: blur(2px); transform: translateY(7px) scale(.9); }
   68% { opacity: 1; filter: blur(0); transform: translateY(-2px) scale(1.06); }

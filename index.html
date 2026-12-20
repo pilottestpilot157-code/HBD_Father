@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#050505">
   <meta name="description" content="นับถอยหลังสู่วันเกิดคุณพ่อ 58 ปี">
   <title>นับถอยหลังวันเกิดพ่อเรศ</title>
-  <link rel="stylesheet" href="style.css?v=black-gold">
+  <link rel="stylesheet" href="style.css?v=gift-box-1">
   <script src="countdown.js" defer></script>
   <script src="effects.js" defer></script>
   <script src="birthday-fireworks.js" defer></script>
   <script src="cursor-effects.js" defer></script>
+  <script src="gift-box.js" defer></script>
 </head>
 <body class="countdown-page">
   <canvas id="ambient-effects" aria-hidden="true"></canvas>
@@ -48,6 +49,18 @@
     </div>
     <p id="countdown-progress-value" class="countdown-progress-value">—%</p>
     <p id="countdown-message" class="countdown-message" aria-live="polite"></p>
+
+    <button id="gift-box" class="gift-box" type="button" aria-expanded="false" aria-label="เปิดกล่องของขวัญและเล่นเพลง">
+      <span class="gift-box-art" aria-hidden="true">
+        <span class="gift-box-base"></span>
+        <span class="gift-box-ribbon"></span>
+        <span class="gift-box-lid"><span class="gift-box-bow"></span></span>
+        <span class="gift-box-sparkle">✦</span>
+      </span>
+      <span class="gift-box-label">เปิดของขวัญ</span>
+    </button>
+    <p id="gift-message" class="gift-message" aria-live="polite">กดกล่องของขวัญเพื่อฟังเพลงพิเศษ</p>
+    <audio id="gift-song" src="assets/gift-song-fast.mp3" preload="none"></audio>
 
     <a class="button button-primary" href="birthday.html" aria-label="ไปหน้าเว็บหลัก"><div class="fx-pewpew" role="img" aria-label="ไปหน้าเว็บหลัก"><b aria-hidden="true" style="--i:0">ไ</b><b aria-hidden="true" style="--i:1">ป</b><b aria-hidden="true" style="--i:2">ห</b><b aria-hidden="true" style="--i:3">น้</b><b aria-hidden="true" style="--i:4">า</b><b aria-hidden="true" style="--i:5">เ</b><b aria-hidden="true" style="--i:6">ว็</b><b aria-hidden="true" style="--i:7">บ</b><b aria-hidden="true" style="--i:8">ห</b><b aria-hidden="true" style="--i:9">ลั</b><b aria-hidden="true" style="--i:10">ก</b></div><span aria-hidden="true">↗</span></a>
     <a class="text-link" href="album.html">ดูอัลบั้มความทรงจำ <span aria-hidden="true">→</span></a>
