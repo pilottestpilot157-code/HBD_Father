@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050505">
   <title>สุขสันต์วันเกิดคุณพ่อ</title>
-  <link rel="stylesheet" href="style.css?v=gift-box-2">
+  <link rel="stylesheet" href="style.css?v=birthday-marquee-1">
   <script src="birthday-fireworks.js" defer></script>
   <script src="cursor-effects.js" defer></script>
   <script src="gift-box.js" defer></script>
+  <script src="birthday-memory.js" defer></script>
 </head>
 <body class="birthday-page">
   <canvas id="birthday-fireworks" class="birthday-fireworks" aria-hidden="true"></canvas>
@@ -55,6 +56,12 @@
     </button>
     <p id="gift-message" class="gift-message" aria-live="polite">กดกล่องของขวัญเพื่อฟังเพลงพิเศษ</p>
     <audio id="gift-song" src="assets/gift-song-fast.mp3" preload="none"></audio>
+    <section class="birthday-memory-strip" aria-label="ภาพความทรงจำจากอัลบั้ม">
+      <div id="birthday-memory-track" class="birthday-memory-track">
+        <div id="birthday-memory-group" class="birthday-memory-group"></div>
+      </div>
+    </section>
+    <p id="birthday-memory-status" class="birthday-memory-status" aria-live="polite">กำลังโหลดภาพความทรงจำ…</p>
   </main>
   <div class="confetti confetti-one" aria-hidden="true"></div>
   <div class="confetti confetti-two" aria-hidden="true"></div>

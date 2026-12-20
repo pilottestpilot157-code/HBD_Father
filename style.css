@@ -139,6 +139,16 @@ h1, h2, p { overflow-wrap: anywhere; }
 .gift-box:focus-visible { border-radius: 8px; outline: 2px solid #fff0bd; outline-offset: 3px; }
 .gift-box:hover .gift-box-art { filter: drop-shadow(0 0 9px rgba(241,217,145,.32)); }
 .gift-message { min-height: 1.4em; margin: -10px 0 14px; color: var(--muted); font-size: .72rem; }
+.birthday-memory-strip { position: relative; left: 50%; width: 100vw; max-width: 100vw; margin: 20px 0 0; overflow: hidden; border-top: 1px solid rgba(216,177,94,.22); border-bottom: 1px solid rgba(216,177,94,.22); background: rgba(5,5,5,.3); transform: translateX(-50%); }
+.birthday-memory-track { display: flex; width: max-content; }
+.birthday-memory-track.is-ready { animation: birthday-memory-right 42s linear infinite; }
+.birthday-memory-group { display: flex; flex: 0 0 auto; align-items: center; gap: 14px; padding: 12px 14px 12px 0; }
+.birthday-memory-card { position: relative; display: block; flex: 0 0 auto; width: clamp(150px, 20vw, 220px); height: clamp(110px, 15vw, 160px); overflow: hidden; border: 1px solid rgba(229,190,103,.42); border-radius: 8px; background: #17130b; box-shadow: 0 8px 22px rgba(0,0,0,.32); }
+.birthday-memory-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.birthday-memory-card .media-name { font-size: .7rem; }
+.birthday-memory-status { min-height: 1.2em; margin: 4px 0 0; color: var(--muted); font-size: .7rem; }
+.birthday-memory-strip:hover .birthday-memory-track,
+.birthday-memory-strip:focus-within .birthday-memory-track { animation-play-state: paused; }
 .button {
   display: inline-flex;
   min-height: 49px;
@@ -415,6 +425,7 @@ h1, h2, p { overflow-wrap: anywhere; }
 @keyframes slow-turn { to { transform: rotate(360deg); } }
 @keyframes gift-box-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes gift-box-sparkle { 0% { opacity: 0; transform: scale(.3) rotate(-25deg); } 55% { opacity: 1; transform: scale(1.3) rotate(15deg); } 100% { opacity: 0; transform: scale(.8) rotate(35deg); } }
+@keyframes birthday-memory-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @keyframes countdown-number-tick {
   0% { opacity: .5; filter: blur(2px); transform: translateY(7px) scale(.9); }
   68% { opacity: 1; filter: blur(0); transform: translateY(-2px) scale(1.06); }
@@ -549,6 +560,8 @@ h1, h2, p { overflow-wrap: anywhere; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .fx-pewpew b, .fx-pewpew b::after { animation: none !important; }
   .fx-vapor, .fx-vapor::before, .fx-vapor::after { animation: none !important; }
+  .birthday-memory-strip { overflow-x: auto; }
+  .birthday-memory-track.is-ready { animation: none; transform: none; }
   .fx-vapor::before, .fx-vapor::after { display: none; }
   .cursor-trail-layer { display: none; }
   .countdown-progress-fill { transition: none; }
