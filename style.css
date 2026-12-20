@@ -396,42 +396,6 @@ h1, h2, p { overflow-wrap: anywhere; }
   line-height: 1.3;
   pointer-events: none;
 }
-.background-music-control {
-  position: fixed;
-  z-index: 120;
-  right: 14px;
-  bottom: 46px;
-  display: flex;
-  max-width: calc(100vw - 28px);
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-}
-.background-music-note {
-  color: var(--ink);
-  font-size: .76rem;
-  line-height: 1.4;
-  text-align: right;
-  text-shadow: 0 1px 5px rgba(0, 0, 0, .9);
-}
-.background-music-toggle {
-  display: grid;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  background: rgba(5, 5, 5, .92);
-  color: var(--gold);
-  font-size: 1rem;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 3px 14px rgba(0, 0, 0, .24);
-}
-.background-music-toggle:hover { background: #26352d; transform: translateY(-2px); }
-.background-music-toggle:focus-visible { outline: 2px solid #fff1c8; outline-offset: 3px; }
-
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 @keyframes slow-turn { to { transform: rotate(360deg); } }
