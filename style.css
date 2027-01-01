@@ -139,6 +139,9 @@ h1, h2, p { overflow-wrap: anywhere; }
 .gift-box:focus-visible { border-radius: 8px; outline: 2px solid #fff0bd; outline-offset: 3px; }
 .gift-box:hover .gift-box-art { filter: drop-shadow(0 0 9px rgba(241,217,145,.32)); }
 .gift-message { min-height: 1.4em; margin: -10px 0 14px; color: var(--muted); font-size: .72rem; }
+.gift-song-download { display: inline-flex; align-items: center; gap: 7px; margin: -8px auto 14px; padding: 7px 12px; border: 1px solid rgba(229,190,103,.48); border-radius: 999px; color: #f1d991; font-size: .72rem; text-decoration: none; transition: background .2s ease, border-color .2s ease; }
+.gift-song-download:hover { border-color: #f1d991; background: rgba(216,177,94,.12); }
+.gift-song-download:focus-visible { outline: 2px solid #fff0bd; outline-offset: 3px; }
 .birthday-memory-strip { position: relative; left: 50%; width: 100vw; max-width: 100vw; margin: 20px 0 0; overflow: hidden; border-top: 1px solid rgba(216,177,94,.22); border-bottom: 1px solid rgba(216,177,94,.22); background: rgba(5,5,5,.3); transform: translateX(-50%); }
 .birthday-memory-track { display: flex; width: max-content; }
 .birthday-memory-track.is-ready { animation: birthday-memory-right 42s linear infinite; }
@@ -395,6 +398,7 @@ h1, h2, p { overflow-wrap: anywhere; }
 .album-upload-status { min-height: 1.5em; font-size: .82rem; overflow-wrap: anywhere; }
 .gallery-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 30px 0 16px; }
 .gallery-heading h2 { margin: 0; font-family: "Noto Serif Thai", serif; font-size: 1.3rem; font-weight: 500; animation: album-heading-glow 3.2s ease-in-out infinite; }
+.album-download-note { margin: -8px 0 14px; color: var(--muted); font-size: .76rem; text-align: center; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
 .media-card { position: relative; display: block; overflow: hidden; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 7px; background: #34483a; }
 .media-preview { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
